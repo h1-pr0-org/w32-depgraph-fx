@@ -1,0 +1,70 @@
+name: w32-depgraph-token-probe
+on:
+  push:
+    branches: [w32-tok-probe]
+jobs:
+  tok-none:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          LABEL: none
+          PKGNAME: debug
+          PURL: "pkg:npm/debug@2.6.8"
+          MAINSHA: "0ddef744a513847d9a67fcf2082d29da5d9c9913"
+        run: |
+          M="w32dg/tok-$LABEL/package.json"
+          printf '{"version":0,"sha":"%s","ref":"refs/heads/main","scanned":"2026-12-24T08:30:00Z","job":{"correlator":"w32-depgraph-tok-%s","id":"%s"},"detector":{"name":"w32-tok-%s-detector","version":"1.0","url":"https://example.com"},"manifests":{"%s":{"name":"%s","file":{"source_location":"%s"},"resolved":{"%s":{"package_url":"%s","relationship":"direct","scope":"runtime"}}}}}' "$MAINSHA" "$LABEL" "$GITHUB_RUN_ID" "$LABEL" "$M" "$M" "$M" "$PKGNAME" "$PURL" > body.json
+          c1=$(curl -s -o r1.json -D h1.txt -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$REPO") || true
+          echo "W32TOK_${LABEL}_GETREPO=$c1"
+          c2=$(curl -s -o r2.json -D h2.txt -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' --data @body.json "https://api.github.com/repos/$REPO/dependency-graph/snapshots") || true
+          echo "W32TOK_${LABEL}_SNAPSHOT=$c2"
+          echo "W32TOK_${LABEL}_BODY=$(head -c 400 r2.json)"
+          grep -i -E '^(x-accepted-github-permissions|x-github-request-id):' h2.txt | sed "s/^/W32TOK_${LABEL}_HDR /" || true
+  tok-ro:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          LABEL: ro
+          PKGNAME: qs
+          PURL: "pkg:npm/qs@6.5.2"
+          MAINSHA: "0ddef744a513847d9a67fcf2082d29da5d9c9913"
+        run: |
+          M="w32dg/tok-$LABEL/package.json"
+          printf '{"version":0,"sha":"%s","ref":"refs/heads/main","scanned":"2026-12-24T08:30:00Z","job":{"correlator":"w32-depgraph-tok-%s","id":"%s"},"detector":{"name":"w32-tok-%s-detector","version":"1.0","url":"https://example.com"},"manifests":{"%s":{"name":"%s","file":{"source_location":"%s"},"resolved":{"%s":{"package_url":"%s","relationship":"direct","scope":"runtime"}}}}}' "$MAINSHA" "$LABEL" "$GITHUB_RUN_ID" "$LABEL" "$M" "$M" "$M" "$PKGNAME" "$PURL" > body.json
+          c1=$(curl -s -o r1.json -D h1.txt -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$REPO") || true
+          echo "W32TOK_${LABEL}_GETREPO=$c1"
+          c2=$(curl -s -o r2.json -D h2.txt -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' --data @body.json "https://api.github.com/repos/$REPO/dependency-graph/snapshots") || true
+          echo "W32TOK_${LABEL}_SNAPSHOT=$c2"
+          echo "W32TOK_${LABEL}_BODY=$(head -c 400 r2.json)"
+          grep -i -E '^(x-accepted-github-permissions|x-github-request-id):' h2.txt | sed "s/^/W32TOK_${LABEL}_HDR /" || true
+  tok-rw:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          LABEL: rw
+          PKGNAME: underscore
+          PURL: "pkg:npm/underscore@1.12.0"
+          MAINSHA: "0ddef744a513847d9a67fcf2082d29da5d9c9913"
+        run: |
+          M="w32dg/tok-$LABEL/package.json"
+          printf '{"version":0,"sha":"%s","ref":"refs/heads/main","scanned":"2026-12-24T08:30:00Z","job":{"correlator":"w32-depgraph-tok-%s","id":"%s"},"detector":{"name":"w32-tok-%s-detector","version":"1.0","url":"https://example.com"},"manifests":{"%s":{"name":"%s","file":{"source_location":"%s"},"resolved":{"%s":{"package_url":"%s","relationship":"direct","scope":"runtime"}}}}}' "$MAINSHA" "$LABEL" "$GITHUB_RUN_ID" "$LABEL" "$M" "$M" "$M" "$PKGNAME" "$PURL" > body.json
+          c1=$(curl -s -o r1.json -D h1.txt -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$REPO") || true
+          echo "W32TOK_${LABEL}_GETREPO=$c1"
+          c2=$(curl -s -o r2.json -D h2.txt -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' --data @body.json "https://api.github.com/repos/$REPO/dependency-graph/snapshots") || true
+          echo "W32TOK_${LABEL}_SNAPSHOT=$c2"
+          echo "W32TOK_${LABEL}_BODY=$(head -c 400 r2.json)"
+          grep -i -E '^(x-accepted-github-permissions|x-github-request-id):' h2.txt | sed "s/^/W32TOK_${LABEL}_HDR /" || true
