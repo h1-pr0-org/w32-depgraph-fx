@@ -17,7 +17,7 @@ jobs:
           MAINSHA: "0ddef744a513847d9a67fcf2082d29da5d9c9913"
         run: |
           M="w32dg/tok-$LABEL/package.json"
-          printf '{"version":0,"sha":"%s","ref":"refs/heads/main","scanned":"2026-12-24T08:30:00Z","job":{"correlator":"w32-depgraph-tok-%s","id":"%s"},"detector":{"name":"w32-tok-%s-detector","version":"1.0","url":"https://example.com"},"manifests":{"%s":{"name":"%s","file":{"source_location":"%s"},"resolved":{"%s":{"package_url":"%s","relationship":"direct","scope":"runtime"}}}}}' "$MAINSHA" "$LABEL" "$GITHUB_RUN_ID" "$LABEL" "$M" "$M" "$M" "$PKGNAME" "$PURL" > body.json
+          printf '{"version":0,"sha":"%s","ref":"refs/heads/main","scanned":"%s","job":{"correlator":"w32-depgraph-tok-%s","id":"%s"},"detector":{"name":"w32-tok-%s-detector","version":"1.0","url":"https://example.com"},"manifests":{"%s":{"name":"%s","file":{"source_location":"%s"},"resolved":{"%s":{"package_url":"%s","relationship":"direct","scope":"runtime"}}}}}' "$MAINSHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$LABEL" "$GITHUB_RUN_ID" "$LABEL" "$M" "$M" "$M" "$PKGNAME" "$PURL" > body.json
           c1=$(curl -s -o r1.json -D h1.txt -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$REPO") || true
           echo "W32TOK_${LABEL}_GETREPO=$c1"
           c2=$(curl -s -o r2.json -D h2.txt -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' --data @body.json "https://api.github.com/repos/$REPO/dependency-graph/snapshots") || true
@@ -39,7 +39,7 @@ jobs:
           MAINSHA: "0ddef744a513847d9a67fcf2082d29da5d9c9913"
         run: |
           M="w32dg/tok-$LABEL/package.json"
-          printf '{"version":0,"sha":"%s","ref":"refs/heads/main","scanned":"2026-12-24T08:30:00Z","job":{"correlator":"w32-depgraph-tok-%s","id":"%s"},"detector":{"name":"w32-tok-%s-detector","version":"1.0","url":"https://example.com"},"manifests":{"%s":{"name":"%s","file":{"source_location":"%s"},"resolved":{"%s":{"package_url":"%s","relationship":"direct","scope":"runtime"}}}}}' "$MAINSHA" "$LABEL" "$GITHUB_RUN_ID" "$LABEL" "$M" "$M" "$M" "$PKGNAME" "$PURL" > body.json
+          printf '{"version":0,"sha":"%s","ref":"refs/heads/main","scanned":"%s","job":{"correlator":"w32-depgraph-tok-%s","id":"%s"},"detector":{"name":"w32-tok-%s-detector","version":"1.0","url":"https://example.com"},"manifests":{"%s":{"name":"%s","file":{"source_location":"%s"},"resolved":{"%s":{"package_url":"%s","relationship":"direct","scope":"runtime"}}}}}' "$MAINSHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$LABEL" "$GITHUB_RUN_ID" "$LABEL" "$M" "$M" "$M" "$PKGNAME" "$PURL" > body.json
           c1=$(curl -s -o r1.json -D h1.txt -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$REPO") || true
           echo "W32TOK_${LABEL}_GETREPO=$c1"
           c2=$(curl -s -o r2.json -D h2.txt -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' --data @body.json "https://api.github.com/repos/$REPO/dependency-graph/snapshots") || true
@@ -61,7 +61,7 @@ jobs:
           MAINSHA: "0ddef744a513847d9a67fcf2082d29da5d9c9913"
         run: |
           M="w32dg/tok-$LABEL/package.json"
-          printf '{"version":0,"sha":"%s","ref":"refs/heads/main","scanned":"2026-12-24T08:30:00Z","job":{"correlator":"w32-depgraph-tok-%s","id":"%s"},"detector":{"name":"w32-tok-%s-detector","version":"1.0","url":"https://example.com"},"manifests":{"%s":{"name":"%s","file":{"source_location":"%s"},"resolved":{"%s":{"package_url":"%s","relationship":"direct","scope":"runtime"}}}}}' "$MAINSHA" "$LABEL" "$GITHUB_RUN_ID" "$LABEL" "$M" "$M" "$M" "$PKGNAME" "$PURL" > body.json
+          printf '{"version":0,"sha":"%s","ref":"refs/heads/main","scanned":"%s","job":{"correlator":"w32-depgraph-tok-%s","id":"%s"},"detector":{"name":"w32-tok-%s-detector","version":"1.0","url":"https://example.com"},"manifests":{"%s":{"name":"%s","file":{"source_location":"%s"},"resolved":{"%s":{"package_url":"%s","relationship":"direct","scope":"runtime"}}}}}' "$MAINSHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$LABEL" "$GITHUB_RUN_ID" "$LABEL" "$M" "$M" "$M" "$PKGNAME" "$PURL" > body.json
           c1=$(curl -s -o r1.json -D h1.txt -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$REPO") || true
           echo "W32TOK_${LABEL}_GETREPO=$c1"
           c2=$(curl -s -o r2.json -D h2.txt -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' --data @body.json "https://api.github.com/repos/$REPO/dependency-graph/snapshots") || true
