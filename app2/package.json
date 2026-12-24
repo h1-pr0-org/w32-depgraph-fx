@@ -1,0 +1,8 @@
+{
+  "name": "w32dg-app2",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "qs": "6.5.2"
+  }
+}
